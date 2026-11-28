@@ -365,6 +365,20 @@ function Footer() {
             <Link href={site.privacyUrl} className="hover:text-white">Privacy</Link>
           </nav>
         </div>
+        <a
+          href="https://www.smokepractice.com/?utm_source=checkmate&utm_medium=landing"
+          target="_blank"
+          rel="noopener"
+          className="group mt-8 inline-flex items-center gap-3 text-sm text-white/50"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/smokepractice.png" alt="" width={28} height={28} />
+          <span>
+            Also by {site.author}:{" "}
+            <span className="font-semibold text-white group-hover:text-faceit-orange">SmokePractice</span>
+            , practice CS2 smokes in 3D in your browser.
+          </span>
+        </a>
         <p className="mt-6 text-xs text-white/30">
           © {year} CheckMate. Independent project, not affiliated with FACEIT or Valve.
         </p>
