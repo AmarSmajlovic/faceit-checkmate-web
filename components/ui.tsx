@@ -1,34 +1,30 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { site } from "@/lib/site";
 
-/** Mono section label with a slash prefix — reads like a HUD callout. */
-export function Eyebrow({ children }: { children: React.ReactNode }) {
+/** Crosshair + check: "check the match" in the language of CS. */
+export function BrandLogo({ size = 28, className = "" }: { size?: number; className?: string }) {
   return (
-    <span className="inline-flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.28em] text-white/45">
-      <span className="text-faceit-orange">//</span>
-      {children}
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/logo.svg"
+      alt=""
+      width={size}
+      height={size}
+      className={`shrink-0 ${className}`}
+    />
   );
 }
 
-/** The real extension icon, framed so its square artwork reads as intentional. */
-export function BrandLogo({ size = 28, className = "" }: { size?: number; className?: string }) {
+export function Wordmark({ className = "" }: { className?: string }) {
   return (
-    <span
-      className={`inline-grid shrink-0 place-items-center overflow-hidden ring-1 ring-white/10 ${className}`}
-      style={{ width: size, height: size }}
-    >
-      <Image
-        src="/logo.png"
-        alt="FACEIT CheckMate logo"
-        width={size}
-        height={size}
-        priority
-      />
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+      <BrandLogo size={30} />
+      <span className="font-display text-2xl font-extrabold uppercase leading-none tracking-wide">
+        CheckMate
+      </span>
     </span>
   );
 }
@@ -41,51 +37,33 @@ export function ChromeIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/** Angular social-proof chip — player count as a scoreboard stat. */
-export function ProofPill({ className = "" }: { className?: string }) {
-  return (
-    <div
-      className={`clip-chip inline-flex items-center gap-3 border border-line bg-ink-800 py-2 pl-4 pr-5 ${className}`}
-    >
-      <span className="font-display text-lg font-bold italic leading-none text-faceit-orange">
-        {site.stats.users}
-      </span>
-      <span className="text-[13px] text-white/60">FACEIT players on board</span>
-    </div>
-  );
-}
-
 /**
- * The signature CTA: a hard-edged parallelogram, uppercase condensed label.
- * Content is counter-skewed so text stays upright.
+ * Install button. Same shape as FACEIT's own primary buttons (4px radius,
+ * uppercase, orange) so it feels native next to the product it extends.
  */
 export function CtaButton({
   children,
-  variant = "solid",
   size = "md",
+  placement,
   className = "",
 }: {
   children: React.ReactNode;
-  variant?: "solid" | "ghost";
-  size?: "md" | "lg";
+  size?: "sm" | "md" | "lg";
+  placement: string;
   className?: string;
 }) {
-  const variants = {
-    solid:
-      "bg-faceit-orange text-black hover:bg-faceit-glow shadow-[0_10px_30px_-10px_rgba(255,85,0,0.55)]",
-    ghost: "bg-ink-700 text-white/85 hover:bg-ink-600",
-  };
   const sizes = {
-    md: "px-6 py-3 text-[13px]",
-    lg: "px-9 py-4 text-[15px]",
+    sm: "h-9 px-4 text-[13px]",
+    md: "h-11 px-6 text-sm",
+    lg: "h-14 px-8 text-base",
   };
   return (
     <Link
       href={site.chromeUrl}
       target="_blank"
       rel="noopener"
-      onClick={() => track("add_to_chrome", { variant })}
-      className={`clip-cta inline-flex items-center justify-center gap-2.5 font-display font-bold uppercase tracking-[0.08em] transition duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-faceit-orange/70 focus-visible:ring-offset-2 focus-visible:ring-offset-ink ${variants[variant]} ${sizes[size]} ${className}`}
+      onClick={() => track("add_to_chrome", { placement })}
+      className={`inline-flex items-center justify-center gap-2.5 rounded bg-faceit-orange font-bold uppercase tracking-wide text-white transition-colors hover:bg-faceit-glow active:bg-faceit-dim ${sizes[size]} ${className}`}
     >
       {children}
     </Link>

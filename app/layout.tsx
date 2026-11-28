@@ -1,25 +1,19 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google";
+import { Big_Shoulders_Display, Archivo } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/lib/site";
 import "./globals.css";
 
-const display = Barlow_Condensed({
+// Stadium-scoreboard display face for headlines; a sturdy grotesk for reading.
+const display = Big_Shoulders_Display({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  style: ["normal", "italic"],
+  weight: ["700", "800", "900"],
   variable: "--font-display",
 });
 
-const sans = Inter({
+const sans = Archivo({
   subsets: ["latin"],
   variable: "--font-sans",
-});
-
-const mono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-mono",
 });
 
 const title = `${site.name} — Find the match a banned cheater cost you`;
@@ -58,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable}`}
+      className={`${display.variable} ${sans.variable}`}
     >
       <body className="font-sans antialiased">
         {children}

@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+// Palette lifted from FACEIT's own client: neutral charcoal greys (no blue tint),
+// one orange. Nothing else competes with it.
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
@@ -7,27 +9,46 @@ const config: Config = {
       colors: {
         faceit: {
           orange: "#FF5500",
-          glow: "#FF6A1F",
-          dim: "#B93E00",
+          glow: "#FF7A33",
+          dim: "#8A2E00",
         },
         ink: {
-          DEFAULT: "#0B0B0D",
-          900: "#101013",
-          800: "#141418",
-          700: "#1B1B20",
-          600: "#26262C",
+          DEFAULT: "#161616",
+          900: "#1A1A1A",
+          800: "#1F1F1F",
+          700: "#262626",
+          600: "#303030",
         },
-        line: "#232329",
-        win: "#3AD07A",
-        loss: "#F2545B",
+        line: "#2B2B2B",
+        win: "#32D35A",
+        loss: "#F04A4A",
       },
       fontFamily: {
-        display: ["var(--font-display)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Impact", "sans-serif"],
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       maxWidth: {
-        content: "74rem",
+        content: "72rem",
+      },
+      keyframes: {
+        "notif-in": {
+          from: { opacity: "0", transform: "translateX(24px)" },
+          to: { opacity: "1", transform: "translateX(0)" },
+        },
+        stamp: {
+          "0%": { opacity: "0", transform: "rotate(-8deg) scale(1.6)" },
+          "70%": { opacity: "1", transform: "rotate(-8deg) scale(0.96)" },
+          "100%": { opacity: "1", transform: "rotate(-8deg) scale(1)" },
+        },
+        "room-in": {
+          from: { opacity: "0", transform: "translateY(10px)" },
+          to: { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        "notif-in": "notif-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1) both",
+        stamp: "stamp 380ms cubic-bezier(0.3, 1.4, 0.5, 1) 250ms both",
+        "room-in": "room-in 320ms ease-out both",
       },
     },
   },

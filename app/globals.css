@@ -11,8 +11,8 @@ html {
 }
 
 body {
-  background-color: #0b0b0d;
-  color: #ededef;
+  background-color: #161616;
+  color: #f2f2f2;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
@@ -20,127 +20,58 @@ body {
 
 ::selection {
   background: #ff5500;
-  color: #0b0b0d;
+  color: #161616;
 }
 
-/* ---------------------------------------------------------------------------
-   Angular, esports-grade shapes. FACEIT's language is hard edges and skew —
-   no rounded glass cards.
---------------------------------------------------------------------------- */
-
-/* Parallelogram button — the signature FACEIT CTA shape. */
-.clip-cta {
-  clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+:focus-visible {
+  outline: 2px solid #ff5500;
+  outline-offset: 3px;
 }
 
-/* Panel with a sliced bottom-right corner. */
-.clip-panel {
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% calc(100% - 16px),
-    calc(100% - 16px) 100%,
-    0 100%
-  );
+/* Numbers in scoreboards and timelines line up like they do in the FACEIT client. */
+.tnum {
+  font-variant-numeric: tabular-nums;
 }
 
-/* Small chip with sliced corners on opposite ends. */
-.clip-chip {
-  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+/* The rubber stamp from the logo, reused as the one loud element on the page. */
+.stamp {
+  display: inline-block;
+  border: 0.09em solid currentColor;
+  border-radius: 0.08em;
+  padding: 0 0.12em;
+  line-height: 0.92;
+  transform: rotate(-8deg);
 }
 
-/* Hazard stripes — used as thin accent seams, never as a full background. */
-.stripes {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 85, 0, 0.85) 0 6px,
-    transparent 6px 14px
-  );
-}
-
-.stripes-dim {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    rgba(255, 255, 255, 0.08) 0 6px,
-    transparent 6px 14px
-  );
-}
-
-/* Fine dot matrix for section backdrops — quieter than a grid. */
-.bg-dots {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 22px 22px;
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 25%, transparent 80%);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 25%, transparent 80%);
-}
-
-/* One hard-edged accent wash behind the hero, biased right. */
-.hero-wash {
-  background:
-    radial-gradient(42% 38% at 78% 18%, rgba(255, 85, 0, 0.16), transparent 62%),
-    radial-gradient(30% 26% at 12% 88%, rgba(255, 85, 0, 0.06), transparent 65%);
-}
-
-/* ---------------------------------------------------------------------------
-   Motion — one entrance in the hero, a slow ticker, a scanning pulse.
---------------------------------------------------------------------------- */
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.rise {
-  animation: rise 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-.rise-slow {
-  animation: rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
-}
-
-/* Marquee ticker strip. Track holds two copies of the row; shift by -50%. */
-@keyframes ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.ticker-track {
-  display: flex;
-  width: max-content;
-  animation: ticker 28s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .ticker-track {
-    animation: none;
-  }
-  .rise,
-  .rise-slow {
-    animation-duration: 0.01s;
-  }
-}
-
-/* Blinking status dot. */
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.25;
-  }
-}
-.blink {
-  animation: blink 1.6s ease-in-out infinite;
-}
-
-/* FAQ accordion marker rotation. */
+/* FAQ marker rotation. */
 details[open] summary .faq-plus {
   transform: rotate(45deg);
+}
+
+/* Spinner, identical to the one the extension injects on FACEIT. */
+@keyframes cm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.cm-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 9999px;
+  animation: cm-spin 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

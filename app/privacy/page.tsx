@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
-import { BrandLogo, Eyebrow } from "@/components/ui";
+import { Wordmark } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: `Privacy Policy — ${site.name}`,
@@ -14,20 +14,17 @@ export default function PrivacyPage() {
     <main className="min-h-screen bg-ink">
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-3xl items-center px-5 py-4 sm:px-6">
-          <Link href="/" className="flex items-center gap-2.5">
-            <BrandLogo size={26} />
-            <span className="font-display text-base font-bold uppercase italic tracking-tight">
-              Check<span className="text-faceit-orange">Mate</span>
-            </span>
+          <Link href="/" aria-label="CheckMate home">
+            <Wordmark />
           </Link>
         </div>
       </header>
 
       <article className="mx-auto max-w-3xl px-5 py-16 sm:px-6">
-        <Eyebrow>Last updated · 1 July 2026</Eyebrow>
-        <h1 className="mt-4 font-display text-5xl font-bold uppercase tracking-tight">
-          Privacy Policy
+        <h1 className="font-display text-6xl font-black uppercase leading-none">
+          Privacy policy
         </h1>
+        <p className="mt-4 text-sm text-white/45">Last updated 28 November 2026</p>
 
         <div className="mt-12 space-y-9 text-white/70">
           <Section title="The short version">
@@ -55,17 +52,16 @@ export default function PrivacyPage() {
           </Section>
 
           <Section title="Third parties">
-            The extension interacts only with FACEIT&apos;s own website and, where relevant, public
-            Steam community pages — the same sites you already visit. It does not share your data with
-            advertisers.
+            The extension talks only to FACEIT&apos;s own website, the one you are already logged into.
+            It does not share your data with advertisers or anyone else.
           </Section>
 
           <Section title="Contact">
-            Questions? Reach out via the{" "}
-            <Link href={site.discordUrl} className="text-faceit-orange hover:underline">
-              Discord
+            Questions? Send them through the{" "}
+            <Link href="/#feedback" className="text-faceit-orange hover:underline">
+              feedback form
             </Link>{" "}
-            or the developer listed on the Chrome Web Store page.
+            or contact the developer listed on the Chrome Web Store page.
           </Section>
         </div>
 
@@ -83,7 +79,7 @@ export default function PrivacyPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="font-display text-xl font-bold uppercase tracking-wide text-white">{title}</h2>
+      <h2 className="font-display text-2xl font-extrabold uppercase">{title}</h2>
       <p className="mt-2.5 leading-relaxed">{children}</p>
     </section>
   );
