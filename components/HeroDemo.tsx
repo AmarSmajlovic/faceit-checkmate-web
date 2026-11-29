@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { track } from "@vercel/analytics";
+import { MatchRoom } from "@/components/MatchRoom";
 
 /**
  * A playable replica of what the extension does on faceit.com:
@@ -11,25 +12,10 @@ import { track } from "@vercel/analytics";
 
 type Phase = "empty" | "searching" | "ready" | "room";
 
-const TEAM_A = [
-  { nick: "you", k: 21, d: 14, you: true },
-  { nick: "kozak", k: 17, d: 15 },
-  { nick: "m1lo", k: 12, d: 16 },
-  { nick: "trailmix", k: 11, d: 17 },
-  { nick: "vrba", k: 8, d: 18 },
-];
-
-const TEAM_B = [
-  { nick: "xX_ghost_Xx", k: 38, d: 6, banned: true },
-  { nick: "dunja", k: 15, d: 14 },
-  { nick: "pekmez", k: 14, d: 16 },
-  { nick: "r0ck", k: 10, d: 15 },
-  { nick: "lazy_aim", k: 3, d: 18 },
-];
-
 export function HeroDemo() {
   const [phase, setPhase] = useState<Phase>("empty");
   const [run, setRun] = useState(0);
+  const closeRoom = useCallback(() => setPhase("ready"), []);
 
   useEffect(() => {
     setPhase("empty");
@@ -104,54 +90,10 @@ export function HeroDemo() {
       </div>
 
       {/* The match room that opens in a new tab */}
-      {phase === "room" ? (
-        <div className="animate-room-in mt-3 overflow-hidden rounded-md border border-line bg-ink-800">
-          <div className="flex items-center justify-between bg-ink-700 px-5 py-3">
-            <div>
-              <p className="text-sm font-bold">Mirage</p>
-              <p className="text-xs text-white/45">Played 4 days ago, 31 matches back</p>
-            </div>
-            <p className="tnum font-display text-3xl font-extrabold">
-              <span className="text-loss">9</span>
-              <span className="px-1.5 text-white/30">:</span>
-              <span className="text-win">13</span>
-            </p>
-          </div>
-          <div className="grid grid-cols-2 divide-x divide-line text-[12px]">
-            {[TEAM_A, TEAM_B].map((team, i) => (
-              <ul key={i} className="divide-y divide-line">
-                {team.map((p) => (
-                  <li
-                    key={p.nick}
-                    className={`tnum flex items-center justify-between px-3 py-1.5 ${
-                      "banned" in p ? "bg-faceit-orange/10" : ""
-                    }`}
-                  >
-                    <span
-                      className={`truncate ${
-                        "you" in p
-                          ? "font-semibold text-white"
-                          : "banned" in p
-                            ? "font-semibold text-faceit-orange line-through decoration-2"
-                            : "text-white/60"
-                      }`}
-                    >
-                      {p.nick}
-                    </span>
-                    <span className="text-white/40">
-                      {p.k}/{p.d}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
-      ) : (
-        <p className="mt-3 text-center text-xs text-white/35">
-          {phase === "ready" ? "Click Match Details" : "Interactive demo of the extension"}
-        </p>
-      )}
+      {phase === "room" && <MatchRoom onClose={closeRoom} />}
+      <p className="mt-3 text-center text-xs text-white/35">
+        {phase === "ready" || phase === "room" ? "Click Match Details" : "Interactive demo of the extension"}
+      </p>
     </div>
   );
 }

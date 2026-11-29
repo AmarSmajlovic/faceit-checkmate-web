@@ -40,6 +40,15 @@ const config: Config = {
           "70%": { opacity: "1", transform: "rotate(-8deg) scale(0.96)" },
           "100%": { opacity: "1", transform: "rotate(-8deg) scale(1)" },
         },
+        "fade-in": { from: { opacity: "0" }, to: { opacity: "1" } },
+        "tab-pop": {
+          from: { opacity: "0", transform: "translateY(24px) scale(0.94)" },
+          to: { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        scan: {
+          from: { left: "-33%" },
+          to: { left: "100%" },
+        },
         "room-in": {
           from: { opacity: "0", transform: "translateY(10px)" },
           to: { opacity: "1", transform: "translateY(0)" },
@@ -49,6 +58,9 @@ const config: Config = {
         "notif-in": "notif-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1) both",
         stamp: "stamp 380ms cubic-bezier(0.3, 1.4, 0.5, 1) 250ms both",
         "room-in": "room-in 320ms ease-out both",
+        "fade-in": "fade-in 200ms ease-out both",
+        "tab-pop": "tab-pop 380ms cubic-bezier(0.2, 0.9, 0.3, 1) both",
+        scan: "scan 220ms linear both",
       },
     },
   },

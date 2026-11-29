@@ -82,7 +82,7 @@ function Hero() {
       />
       <Container className="relative grid items-center gap-14 pb-20 pt-14 lg:grid-cols-[1.15fr_0.85fr] lg:pb-28 lg:pt-20">
         <div>
-          <h1 className="font-display text-[4.25rem] font-black uppercase leading-[0.86] sm:text-[7rem] lg:text-[8.5rem]">
+          <h1 className="font-display text-[3.5rem] font-black uppercase leading-[0.88] sm:text-[5.25rem] lg:text-[6.25rem]">
             They got
             <br />
             <span className="stamp animate-stamp my-[0.2em] ml-[0.04em] text-faceit-orange">Banned</span>
